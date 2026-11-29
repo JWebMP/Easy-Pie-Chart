@@ -6,19 +6,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class EasyPieChartPageConfiguratorTest
+public class EasyPieChartPageConfiguratorTest {
 
-{
+    public EasyPieChartPageConfiguratorTest() {}
 
-	public EasyPieChartPageConfiguratorTest()
-	{
-	}
-
-	@Test
-	public void testSomeMethod()
-	{
-		Page<?> p = new Page();
-		System.out.println(p.toString(0));
-	}
-
+    @Test
+    public void testSomeMethod() {
+        Page<?> p = new Page();
+        System.out.println(p.toString(0));
+    }
 }

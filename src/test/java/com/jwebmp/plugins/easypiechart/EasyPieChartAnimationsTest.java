@@ -5,18 +5,13 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class EasyPieChartAnimationsTest
-{
+public class EasyPieChartAnimationsTest {
 
-	public EasyPieChartAnimationsTest()
-	{
-	}
+    public EasyPieChartAnimationsTest() {}
 
-	@Test
-	public void testSomeMethod()
-	{
-		EasyPieChartAnimations e = new EasyPieChartAnimations();
-		System.out.println(e.toString());
-	}
-
+    @Test
+    public void testSomeMethod() {
+        EasyPieChartAnimations e = new EasyPieChartAnimations();
+        System.out.println(e.toString());
+    }
 }

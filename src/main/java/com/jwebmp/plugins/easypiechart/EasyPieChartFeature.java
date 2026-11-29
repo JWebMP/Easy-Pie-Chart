@@ -12,38 +12,31 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @author GedMarc
  * @since 12 Jun 2017
  */
-public class EasyPieChartFeature
-		extends Feature<GlobalFeatures, EasyPieChartOptions, EasyPieChartFeature>
-{
+public class EasyPieChartFeature extends Feature<GlobalFeatures, EasyPieChartOptions, EasyPieChartFeature> {
 
+    /*
+     * Constructs a new EasyPieChartFeature
+     */
+    public EasyPieChartFeature(ComponentHierarchyBase component) {
+        super("EasyPieChart", component);
+    }
 
-	/*
-	 * Constructs a new EasyPieChartFeature
-	 */
-	public EasyPieChartFeature(ComponentHierarchyBase component)
-	{
-		super("EasyPieChart", component);
-	}
+    /**
+     * Returns all the easy pie chart options
+     *
+     * @return
+     */
+    @Override
+    public EasyPieChartOptions getOptions() {
+        if (super.getOptions() == null) {
+            super.setOptions(new EasyPieChartOptions());
+        }
+        return super.getOptions();
+    }
 
-	/**
-	 * Returns all the easy pie chart options
-	 *
-	 * @return
-	 */
-	@Override
-	public EasyPieChartOptions getOptions()
-	{
-		if (super.getOptions() == null)
-		{
-			super.setOptions(new EasyPieChartOptions());
-		}
-		return super.getOptions();
-	}
-
-	@Override
-	protected void assignFunctionsToComponent()
-	{
-		addQuery(getComponent().asBase().getJQueryID() + "easyPieChart(" + getOptions() + STRING_CLOSING_BRACKET_SEMICOLON);
-	}
-
+    @Override
+    protected void assignFunctionsToComponent() {
+        addQuery(getComponent().asBase().getJQueryID() + "easyPieChart(" + getOptions()
+                + STRING_CLOSING_BRACKET_SEMICOLON);
+    }
 }
