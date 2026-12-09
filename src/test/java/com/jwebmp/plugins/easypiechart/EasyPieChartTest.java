@@ -97,9 +97,34 @@ class EasyPieChartTest {
             "\"rotate\" : -90",
             "\"scaleLength\" : 4",
             "\"lineCap\" : \"round\"",
-            "\"easing\" : \"swing\""
+            "\"easing\" : function (t, b, c, d) { return b + c * jQuery.easing[\"swing\"](d ? t / d : 1); }"
         }) {
             assertTrue(script.contains(expected), expected + " missing from " + script);
+        }
+    }
+
+    @Test
+    void aNamedEasingIsRenderedAsAFunctionOfTheProgressFractionBecauseJQueryEasingDefinesThemThatWay() {
+        EasyPieChart<?> chart = new EasyPieChart<>(30);
+        chart.getOptions().setEasing(JQEasingEffects.easeOutBounce);
+
+        String json = options(chart);
+
+        assertTrue(json.contains("\"easing\" : function (t, b, c, d) { return b + c * jQuery.easing[\"easeOutBounce\"](d ? t / d : 1); }"), json);
+        assertFalse(json.contains("\"easing\" : \"easeOutBounce\""), "a bare name makes upstream call the easing with its legacy signature: " + json);
+    }
+
+    @Test
+    void anEffectNameThatIsNotAnEasingFunctionIsLeftAsAStringForUpstreamToIgnore() {
+        for (JQEasingEffects effect : new JQEasingEffects[] {JQEasingEffects.slide, JQEasingEffects.fadeIn, JQEasingEffects.fadeOut,
+                JQEasingEffects.Unset}) {
+            EasyPieChart<?> chart = new EasyPieChart<>(30);
+            chart.getOptions().setEasing(effect);
+
+            String json = options(chart);
+
+            assertTrue(json.contains("\"easing\" : \"" + effect.name() + "\""), json);
+            assertFalse(json.contains("function"), json);
         }
     }
 
