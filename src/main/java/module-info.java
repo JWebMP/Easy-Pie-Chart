@@ -4,6 +4,7 @@ module com.jwebmp.plugins.easypiechart {
     requires com.jwebmp.core;
     requires com.jwebmp.core.base.angular.client;
     requires com.jwebmp.plugins.easingeffects;
+    requires com.jwebmp.plugins.jquery;
     requires com.guicedee.guicedinjection;
 
     provides com.jwebmp.core.services.IPageConfigurator with

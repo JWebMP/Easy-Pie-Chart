@@ -8,14 +8,16 @@ import com.jwebmp.core.services.IPage;
 import com.jwebmp.core.services.IPageConfigurator;
 
 /**
- * Page configurator for Easy Pie Chart — lightweight animated pie charts.
+ * Page configurator for Easy Pie Chart 3.x, lightweight animated pie charts. It contributes the {@code easy-pie-chart}
+ * npm dependency and the jQuery plugin build of the library, which adds {@code $.fn.easyPieChart} and so needs jQuery
+ * to be loaded before it.
  */
 @PluginInformation(
         pluginName = "Easy Pie Chart",
         pluginDescription =
                 "Lightweight plugin to render simple, animated and retina optimized pie charts for single values.",
         pluginUniqueName = "easy-pie-chart",
-        pluginVersion = "2.1.7",
+        pluginVersion = "3.2.0",
         pluginCategories = "charting, pie, easy pie, ui, web ui",
         pluginSubtitle = "Lightweight plugin to render simple, animated and retina optimized pie charts",
         pluginSourceUrl = "https://github.com/rendro/easy-pie-chart",
@@ -30,8 +32,8 @@ import com.jwebmp.core.services.IPageConfigurator;
         pluginArtifactId = "easy-pie-chart",
         pluginModuleName = "com.jwebmp.plugins.easypiechart",
         pluginStatus = PluginStatus.Released)
-@TsDependency(value = "easy-pie-chart", version = "^2.1.7")
-@NgScript("node_modules/easy-pie-chart/dist/easypiechart.min.js")
+@TsDependency(value = "easy-pie-chart", version = "^3.2.0")
+@NgScript("node_modules/easy-pie-chart/dist/jquery.easypiechart.min.js")
 @SuppressWarnings("unused")
 public class EasyPieChartPageConfigurator implements IPageConfigurator<EasyPieChartPageConfigurator> {
     @Override

@@ -3,62 +3,65 @@ package com.jwebmp.plugins.easypiechart;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
- * Allows enabling or disabling animations - they are enabled by default through non-nullables.
+ * The {@code animate} option of Easy Pie Chart: the duration of the bar growing and whether it is animated at all.
+ * Animations are enabled for one second by default.
  *
+ * @param <J> the concrete type, for fluent chaining
  * @author GedMarc
+ * @see <a href="https://github.com/rendro/easy-pie-chart#options">Easy Pie Chart options</a>
  * @since 12 Jun 2017
  */
-public class EasyPieChartAnimations extends JavaScriptPart<EasyPieChartAnimations> {
+public class EasyPieChartAnimations<J extends EasyPieChartAnimations<J>> extends JavaScriptPart<J> {
 
-    /**
-     * Object with time in milliseconds and boolean
-     */
+    /** Time in milliseconds the bar takes to grow. */
     private int duration = 1000;
-    /**
-     * Object with time in milliseconds and boolean
-     */
+    /** Whether the bar growing is animated. */
     private boolean enabled = true;
 
-    /*
-     * Constructs a new EasyPieChartAnimations
-     */
+    /** Constructs animations that run for 1000 milliseconds. */
     public EasyPieChartAnimations() {
         // Nothing needed
     }
 
     /**
-     * Object with time in milliseconds and boolean
+     * Returns the time the bar takes to grow.
      *
-     * @return
+     * @return the duration in milliseconds, 1000 by default
      */
     public int getDuration() {
         return duration;
     }
 
     /**
-     * Object with time in milliseconds and boolean
+     * Sets the time the bar takes to grow.
      *
-     * @param duration
+     * @param duration the duration in milliseconds
+     * @return this
      */
-    public void setDuration(int duration) {
+    @SuppressWarnings("unchecked")
+    public J setDuration(int duration) {
         this.duration = duration;
+        return (J) this;
     }
 
     /**
-     * Object with time in milliseconds and boolean
+     * Returns whether the bar growing is animated.
      *
-     * @return
+     * @return true if animated, which is the default
      */
     public boolean isEnabled() {
         return enabled;
     }
 
     /**
-     * Object with time in milliseconds and boolean
+     * Sets whether the bar growing is animated.
      *
-     * @param enabled
+     * @param enabled false to draw the bar without animation
+     * @return this
      */
-    public void setEnabled(boolean enabled) {
+    @SuppressWarnings("unchecked")
+    public J setEnabled(boolean enabled) {
         this.enabled = enabled;
+        return (J) this;
     }
 }

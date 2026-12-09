@@ -17,8 +17,8 @@
     <artifactId>easy-pie-chart</artifactId>
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
-    <name>Easy Pie Chart</name>
-    <description>The JWebMP implementation for Easy Pie Chart</description>
+    <name>JWebMP Easy Pie Chart Plugin</name>
+    <description>JWebMP plugin for Easy Pie Chart 3.x (npm easy-pie-chart, MIT): an EasyPieChart component with typed options, rendered through the jQuery plugin build</description>
     <url>https://github.com/JWebMP/Easy-Pie-Chart</url>
     <issueManagement>
         <system>Github</system>
@@ -35,7 +35,16 @@
         </dependency>
         <dependency>
             <groupId>com.jwebmp.plugins</groupId>
+            <artifactId>jquery</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jwebmp.plugins</groupId>
             <artifactId>typescript-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jwebmp.plugins</groupId>
+            <artifactId>angular</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -60,6 +69,16 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>--add-reads com.jwebmp.plugins.easypiechart=com.jwebmp.core.angular --add-reads com.jwebmp.plugins.easypiechart=tools.jackson.databind --add-exports com.jwebmp.core.angular/com.jwebmp.core.base.angular.services.compiler.setup=com.jwebmp.plugins.easypiechart --add-exports com.jwebmp.core.angular/com.jwebmp.core.base.angular.services.compiler.assets=com.jwebmp.plugins.easypiechart</argLine>
+                    <systemPropertyVariables>
+                        <jwebmp.outputDirectory>${project.build.directory}/ng-output</jwebmp.outputDirectory>
+                    </systemPropertyVariables>
+                </configuration>
             </plugin>
         </plugins>
     </build>

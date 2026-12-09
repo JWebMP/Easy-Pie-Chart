@@ -1,13 +1,19 @@
 package com.jwebmp.plugins.easypiechart;
 
-import com.jwebmp.core.base.html.Div;
 import com.jwebmp.core.base.html.DivSimple;
 import com.jwebmp.core.plugins.ComponentInformation;
 
 /**
- * The actual easy pie chart component
+ * An {@code <div>} element (<a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-div-element">WHATWG
+ * HTML, the div element</a>) that Easy Pie Chart turns into an animated pie chart of a single percentage, through
+ * the jQuery {@code easyPieChart()} plugin.
+ * <p>
+ * The percentage is rendered as the {@code data-percent} attribute, which the plugin reads as the initial value. The
+ * options are those of {@link #getOptions()}.
  *
+ * @param <J> the concrete type, for fluent chaining
  * @author GedMarc
+ * @see <a href="https://github.com/rendro/easy-pie-chart">Easy Pie Chart</a>
  * @since 12 Jun 2017
  */
 @ComponentInformation(
@@ -15,24 +21,23 @@ import com.jwebmp.core.plugins.ComponentInformation;
         description =
                 "easy pie chart is a lightweight plugin to draw simple, animated pie charts for single values http://rendro.github.io/easy-pie-chart",
         url = "https://github.com/rendro/easy-pie-chart")
-public class EasyPieChart extends DivSimple<EasyPieChart> {
+public class EasyPieChart<J extends EasyPieChart<J>> extends DivSimple<J> {
 
-    /**
-     * The percentage to be used
-     */
+    /** The percentage the chart shows. */
     private double percentage;
 
+    /** The feature that applies the jQuery plugin. */
     private EasyPieChartFeature feature;
 
-    /**
-     * Constructs with a default percentage (0.00)
-     */
+    /** Constructs a chart that shows 0 percent. */
     public EasyPieChart() {
         this(0.0);
     }
 
-    /*
-     * Constructs a new EasyPieChart with a given percentage
+    /**
+     * Constructs a chart that shows the given percentage.
+     *
+     * @param percentage the percentage the chart shows, of 100 unless the {@code max} option is set
      */
     public EasyPieChart(double percentage) {
         addClass("chart");
@@ -50,32 +55,41 @@ public class EasyPieChart extends DivSimple<EasyPieChart> {
     }
 
     /**
-     * The percentage to be used
+     * Returns the percentage the chart shows.
      *
-     * @return
+     * @return the percentage, 0 by default
      */
     public double getPercentage() {
         return percentage;
     }
 
     /**
-     * The percentage to be used
+     * Sets the percentage the chart shows. It is rendered as {@code data-percent} when the component is configured,
+     * so it must be set before the component is rendered.
      *
-     * @param percentage
+     * @param percentage the percentage, of 100 unless the {@code max} option is set
+     * @return this
      */
-    public void setPercentage(double percentage) {
+    @SuppressWarnings("unchecked")
+    public J setPercentage(double percentage) {
         this.percentage = percentage;
+        return (J) this;
     }
 
+    /**
+     * Returns the options of the chart.
+     *
+     * @return the options, never null
+     */
     @Override
-    public EasyPieChartOptions getOptions() {
+    public EasyPieChartOptions<?> getOptions() {
         return getFeature().getOptions();
     }
 
     /**
-     * Returns the associated feature
+     * Returns the feature that applies the plugin to this chart.
      *
-     * @return
+     * @return the feature, never null
      */
     public EasyPieChartFeature getFeature() {
         if (feature == null) {
@@ -85,15 +99,17 @@ public class EasyPieChart extends DivSimple<EasyPieChart> {
     }
 
     /**
-     * Sets the associated feature
+     * Replaces the feature that applies the plugin to this chart; the previous feature is removed from the component.
      *
-     * @param feature
-     *
-     * @return
+     * @param feature the feature
+     * @return this
      */
-    public EasyPieChart setFeature(EasyPieChartFeature feature) {
+    @SuppressWarnings("unchecked")
+    public J setFeature(EasyPieChartFeature feature) {
+        getFeatures().remove(this.feature);
         this.feature = feature;
-        return this;
+        addFeature(feature);
+        return (J) this;
     }
 
     @Override
